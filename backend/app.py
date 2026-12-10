@@ -57,10 +57,13 @@ CORS(app)
 # The complete generated case stays here on the backend.
 # hidden_case is NEVER sent to the browser.
 
-initialize_dataset()
-init_db()
-practice_sessions = load_sessions()
 
+
+
+init_db()
+print("DATABASE INITIALIZED:", DB_PATH)
+initialize_dataset()
+practice_sessions = load_sessions()
 
 # ============================================================
 # HOME
