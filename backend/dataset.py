@@ -63,6 +63,7 @@ from database import DB_PATH
 
 
 def initialize_dataset():
+    
     """Create missing shared accounts without overwriting existing data."""
 
     with sqlite3.connect(DB_PATH) as conn:
@@ -159,5 +160,5 @@ def initialize_dataset():
                 faculty_id
             ))
 
-    print("MedLearn AI shared dataset initialized successfully.")
+    print("DATASET INITIALIZATION COMPLETED SUCCESSFULLY")
 
