@@ -2,7 +2,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import Login from './components/auth/Login';
+import Login from './components/auth/login';
 import StudentDashboard from './pages/StudentDashboard';
 import StudentLearning from './pages/Studentlearning';
 import FacultyDashboard from './pages/FacultyDashboard';
