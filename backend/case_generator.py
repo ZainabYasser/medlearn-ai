@@ -264,6 +264,9 @@ def generate_case(
     system="cardiovascular",
     difficulty="moderate"
 ):
+    print("ENTERED generate_case FUNCTION", flush=True)
+    total_start = time.perf_counter()
+    print("Starting complete case generation...")
 
     system = SYSTEM_ALIASES.get(
         system.lower().strip(),
@@ -308,9 +311,21 @@ def generate_case(
     differential considerations and referral indicators.
     """
 
+    
+    retrieval_start = time.perf_counter()
+
+    print("Starting textbook retrieval...")
+
+    print("ABOUT TO START TEXTBOOK RETRIEVAL", flush=True)
     textbook_context = retrieve_textbook_context(
         textbook_query,
         n_results=3
+    )
+
+    print(
+            "Textbook retrieval time:",
+            round(time.perf_counter() - retrieval_start, 2),
+            "seconds"
     )
 
     if not textbook_context:
@@ -439,7 +454,7 @@ Use this JSON structure:
         )
 
         # Measure the time taken by the Groq API.
-        start_time = time.time()
+        start_time = time.perf_counter()
 
         print("Starting Groq patient generation...")
 
@@ -466,7 +481,7 @@ Use this JSON structure:
 
         print(
             "Groq response time:",
-            round(time.time() - start_time, 2),
+            round(time.perf_counter() - start_time, 2),
             "seconds"
         )
 
@@ -549,6 +564,11 @@ Use this JSON structure:
 
         print("Case generated successfully.")
 
+        print(
+            "Total case generation time:",
+            round(time.perf_counter() - total_start, 2),
+            "seconds"
+        )
         return case
 
     print("Could not generate a valid case.")
