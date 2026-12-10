@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-const API = 'http://127.0.0.1:5000';
+const API = 'https://medlearn-ai-flask.onrender.com';
 
 const StudentDashboard = () => {
   const { user, logout } = useAuth();

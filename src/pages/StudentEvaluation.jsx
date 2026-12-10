@@ -28,7 +28,7 @@ const StudentEvaluation = () => {
         setError('');
 
         const response = await fetch(
-          `http://127.0.0.1:5000/student/${user.id}/evaluations`
+          `https://medlearn-ai-flask.onrender.com/student/${user.id}/evaluations`
         );
 
         const contentType = response.headers.get('content-type');

@@ -38,7 +38,7 @@ export default function FacultyDashboard() {
     (async () => {
       try {
         setLoading(true); setError('');
-        const response = await fetch(`http://127.0.0.1:5000/faculty/${user.id}/students`, { signal: controller.signal });
+        const response = await fetch(`https://medlearn-ai-flask.onrender.com/faculty/${user.id}/students`, { signal: controller.signal });
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.error || 'Failed to load students.');
         setStudents(Array.isArray(result.students) ? result.students : []);

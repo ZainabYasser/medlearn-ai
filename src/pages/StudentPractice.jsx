@@ -147,7 +147,7 @@ const StudentPractice = () => {
         setActivityError('');
 
         const response = await fetch(
-          `http://127.0.0.1:5000/student/${user.id}/activity`
+          `https://medlearn-ai-flask.onrender.com/student/${user.id}/activity`
         );
 
         const data = await response.json();
@@ -188,7 +188,7 @@ const handleResumePractice = async (resumeSessionId) => {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:5000/student/${user.id}/practice/${resumeSessionId}`
+      `https://medlearn-ai-flask.onrender.com/student/${user.id}/practice/${resumeSessionId}`
     );
 
     const data = await response.json();
@@ -245,7 +245,7 @@ const handleResumePractice = async (resumeSessionId) => {
     setIsGenerating(true);
     setPracticeError('');
     try {
-      const response = await fetch('http://127.0.0.1:5000/practice/start', {
+      const response = await fetch('https://medlearn-ai-flask.onrender.com/practice/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -306,7 +306,7 @@ const handleResumePractice = async (resumeSessionId) => {
     setIsSending(true);
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/practice/${sessionId}/chat`,
+        'https://medlearn-ai-flask.onrender.com/chat',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -381,7 +381,7 @@ const handleResumePractice = async (resumeSessionId) => {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/practice/${sessionId}/assessment`,
+        `https://medlearn-ai-flask.onrender.com/practice/${sessionId}/assessment`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -429,7 +429,7 @@ const handleResumePractice = async (resumeSessionId) => {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/practice/${sessionId}/submit`,
+        `https://medlearn-ai-flask.onrender.com/practice/${sessionId}/submit`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

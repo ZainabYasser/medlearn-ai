@@ -47,7 +47,7 @@ const StudentLearning = () => {
   
       try {
         const response = await fetch(
-          `http://127.0.0.1:5000/learning/sessions?user_id=${user.id}`
+          `https://medlearn-ai-flask.onrender.com/learning/sessions?user_id=${user.id}`
         );
   
         if (!response.ok) {
@@ -69,7 +69,7 @@ const StudentLearning = () => {
   const handleOpenChat = async (id) => {
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/learning/sessions/${id}/messages?user_id=${user.id}`
+        `https://medlearn-ai-flask.onrender.com/learning/sessions/${id}/messages?user_id=${user.id}`
       );
   
       if (!response.ok) {
@@ -143,7 +143,7 @@ const StudentLearning = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://127.0.0.1:5000/chat', {
+      const response = await fetch('https://medlearn-ai-flask.onrender.com/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -237,7 +237,7 @@ const StudentLearning = () => {
     setTranslatingMessageId(messageId);
 
     try {
-      const response = await fetch('http://127.0.0.1:5000/translate', {
+      const response = await fetch('https://medlearn-ai-flask.onrender.com/translate', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
