@@ -26,7 +26,7 @@ from database import (
 )
 import sqlite3
 import json
-
+import time
 
 # ============================================================
 # SETUP
@@ -401,10 +401,18 @@ def start_practice():
         # ----------------------------------------------------
         # GENERATE THE REAL AI CASE
         # ----------------------------------------------------
+        generation_start = time.perf_counter()
+        print("Starting generate_case...", flush=True)
 
         case_data = generate_case(
             system=system,
             difficulty=difficulty,
+        )
+        print(
+            "generate_case completed in:",
+            round(time.perf_counter() - generation_start, 2),
+            "seconds",
+            flush=True
         )
 
         if not case_data:
@@ -432,9 +440,15 @@ def start_practice():
       "student_report": None,
       "evaluation": None,
 }
-
+        save_start = time.perf_counter()
+        print("Starting save_session...", flush=True)
         save_session(session_id, practice_sessions[session_id])
-
+        print(
+            "save_session completed in:",
+            round(time.perf_counter() - save_start, 2),
+            "seconds",
+            flush=True
+        )
         # ----------------------------------------------------
         # ONLY SAFE PATIENT DATA GOES TO FRONTEND
         # ----------------------------------------------------
