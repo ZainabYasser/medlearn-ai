@@ -454,7 +454,8 @@ Use this JSON structure:
                 },
             ],
             temperature=0.4,
-            max_tokens=2500,
+            max_tokens=1500,
+            timeout=45,
         )
 
         raw_response = response.choices[0].message.content
