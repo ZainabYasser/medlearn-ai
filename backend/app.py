@@ -8,6 +8,8 @@ import uuid
 from virtual_patient import get_patient_response
 from physical_assessment import perform_assessment
 from evaluator import evaluate_session
+
+from dataset import initialize_dataset
 from database import (
     init_db,
     save_session,
@@ -55,6 +57,7 @@ CORS(app)
 # The complete generated case stays here on the backend.
 # hidden_case is NEVER sent to the browser.
 
+initialize_dataset()
 init_db()
 practice_sessions = load_sessions()
 
@@ -1156,8 +1159,8 @@ def resume_practice(user_id, session_id):
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False,
         use_reloader=False
     )
