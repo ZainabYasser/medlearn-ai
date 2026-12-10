@@ -3,6 +3,7 @@ import os
 import json
 import uuid
 import random
+import time
 from collections import deque
 
 from dotenv import load_dotenv
@@ -437,6 +438,11 @@ Use this JSON structure:
             f"Generating case - attempt {attempt + 1}/2"
         )
 
+        # Measure the time taken by the Groq API.
+        start_time = time.time()
+
+        print("Starting Groq patient generation...")
+
         response = client.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[
@@ -454,17 +460,26 @@ Use this JSON structure:
                 },
             ],
             temperature=0.4,
-            max_tokens=1500,
+            max_tokens=4000,
             timeout=45,
+        )
+
+        print(
+            "Groq response time:",
+            round(time.time() - start_time, 2),
+            "seconds"
         )
 
         raw_response = response.choices[0].message.content
 
         try:
-            case = json.loads(raw_response)
+          case = json.loads(raw_response)
 
-        except (json.JSONDecodeError, TypeError):
-            print("Invalid JSON. Retrying...")
+        except (json.JSONDecodeError, TypeError) as e:
+            print("Invalid JSON:", e)
+            print("RAW AI RESPONSE:")
+            print(repr(raw_response[:3000]))
+            print("Retrying...")
             continue
 
         if not isinstance(case, dict):
